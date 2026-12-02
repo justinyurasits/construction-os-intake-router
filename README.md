@@ -1,21 +1,24 @@
 # intake-router
 
-Intake router that reads inbound content and labels it for a downstream workflow.
+Intake router that reads inbound construction messages and labels them for a downstream workflow. Pass 0 of Construction OS: an intent classifier with an eval harness, so its accuracy is measured rather than assumed.
 
-Pass 0 of a larger Construction OS build: an intent classifier with an eval harness, so its accuracy can be measured rather than assumed. It uses construction data only and stops at labels plus a simulated routing record.
+**Status:** prototype  
+**Design:** [`design/construction-os/intake-router`](https://github.com/justinyurasits/design/tree/main/construction-os/intake-router)
 
-The design lives in a separate repo: [intake router design docs](https://github.com/justinyurasits/construction-os-design/tree/main/construction-os/intake-router) (the spec, build guide and prompt design). This repo holds the code and the data.
+## Run it
 
-## Status
+Not yet. `classify.py` is not written. The API key is read from `ANTHROPIC_API_KEY`; copy `.env.example` to `.env` and fill it in. `.env` is never committed.
 
-Dataset and prompt only. `classify.py`, the decision code and the scorer are not written yet.
+## Test it
 
-## What's here
+No checks yet. Planned: a test that `prompts/spec_prompt.md` matches the design copy, and unit tests for the decision code.
 
-| Path | What it is |
+## Layout
+
+| Folder | What it holds |
 | --- | --- |
-| `data/labeled_set.csv` | 350 labeled inbound messages, 25 per intent, with a 60/40 dev/test split |
-| `prompts/spec_prompt.md` | The classifier prompt (v1), derived from the intent spec. Placeholders like `[[text]]` are filled in by string replace |
+| `data/` | `labeled_set.csv`: 350 synthetic labeled messages, 25 per intent, with a 60/40 dev/test split |
+| `prompts/` | `spec_prompt.md`: the classifier prompt (v1). Placeholders like `[[text]]` are filled by string replace |
 
 ## About the dataset
 
@@ -27,6 +30,6 @@ The messages are synthetic: generated, then reviewed and labeled by hand (`origi
 - `expected_hold` is whether decision code should hold the item for a person.
 - `spec_version` ties each row to the spec revision it was labeled against.
 
-## Running it
+## How work happens
 
-Not yet. The API key will be read from an environment variable and never committed.
+Every change starts as a GitHub issue and lands through a pull request. Design changes happen in the design repository first. See [CLAUDE.md](CLAUDE.md).
