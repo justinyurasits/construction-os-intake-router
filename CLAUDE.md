@@ -125,5 +125,8 @@ issue or milestone is done, and about every ten turns of work since you last ask
   Record flags (`has_matching_po`, `has_exhibit_b`, `authorized_change_exists`,
   `within_allowance`, `amount_usd`) are given, never inferred from message text. The model
   only classifies: hold, route and log are decided by code outside the model. Tune against
-  `split = dev` only; the `test` half is sealed and run once, at the end.
+  `split = dev` only; the `test` half is sealed and run once, at the end. The sealing is a
+  rule, not a separate file, so never print, open or inspect rows where `split = test`.
+  Scripts load only `split = dev` by default; test rows load only with an explicit `--final`
+  flag, and each final run is logged.
 - **Overrides:** None.
