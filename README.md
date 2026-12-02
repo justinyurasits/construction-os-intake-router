@@ -7,11 +7,23 @@ Intake router that reads inbound construction messages and labels them for a dow
 
 ## Run it
 
-Not yet. `classify.py` is not written. The API key is read from `ANTHROPIC_API_KEY`; copy `.env.example` to `.env` and fill it in. `.env` is never committed.
+The API key is read from `ANTHROPIC_API_KEY`; copy `.env.example` to `.env` and fill it in. `.env` is never committed.
+
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python classify.py --limit 5     # the first 5 dev items
+.venv/bin/python classify.py               # all 210 dev items
+```
+
+`classify.py` writes one row per item to `results.csv` (not committed): the model's raw output, the parsed labels, scores, lead and flags, and the model, effort, `spec_version` and a short hash of the prompt (`prompt_sha`). A reply that isn't valid JSON is recorded with `parse_failure = yes`, and an API error with `api_error = yes`; the run keeps going either way. `--model` picks another model. `--final` runs the sealed test half instead of dev, and each final run adds a line to `final_runs.csv`, which is committed.
 
 ## Test it
 
-No checks yet. Planned: a test that `prompts/spec_prompt.md` matches the design copy, and unit tests for the decision code.
+```
+.venv/bin/python -m unittest discover -s tests -t .
+```
+
+Unit tests for the loader (the dev/test seal) and for prompt filling and output parsing. None of them calls the model. Planned: a test that `prompts/spec_prompt.md` matches the design copy, and unit tests for the decision code.
 
 ## Layout
 
