@@ -1,4 +1,4 @@
-# intake-router
+# construction-os-intake-router
 
 <!-- standard: design/_template/repo/CLAUDE.md v1.7
      Sections 1–6 are the standard: copy them unchanged, filling in only the <angle brackets>.

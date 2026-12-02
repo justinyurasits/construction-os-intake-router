@@ -1,4 +1,4 @@
-# intake-router
+# construction-os-intake-router
 
 Intake router that reads inbound construction messages and labels them for a downstream workflow. Pass 0 of Construction OS: an intent classifier with an eval harness, so its accuracy is measured rather than assumed.
 
