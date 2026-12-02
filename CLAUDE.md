@@ -115,10 +115,13 @@ issue or milestone is done, and about every ten turns of work since you last ask
   design copy is `../design/construction-os/intake-router/classifier-prompt.md`. Code
   files (`classify.py`, `decide.py`, `score.py`, `config.json`) go at the repo root as they
   are built. README.md describes the same folders for people.
-- **Run:** not yet; `classify.py` is not written. The API key is read from the
+- **Run:** `.venv/bin/python classify.py [--limit N] [--model NAME]` writes `results.csv`
+  (dev rows only). `--final` runs the sealed test half and logs the run to `final_runs.csv`;
+  never use it except for the one sealed run. The API key is read from the
   `ANTHROPIC_API_KEY` environment variable, loaded from `.env`.
-- **Checks:** none yet. Planned: a test that `prompts/spec_prompt.md` matches the code block
-  in the design copy, and unit tests for `decide.py` (plain code, no model call).
+- **Checks:** `.venv/bin/python -m unittest discover -s tests -t .` (no model call). Planned:
+  a test that `prompts/spec_prompt.md` matches the code block in the design copy, and unit
+  tests for `decide.py` (plain code, no model call).
 - **Conventions:** Python 3. Domain language: an *intent* is a category from the spec; a
   *label* is an intent assigned to one message; the *lead* is the label that decides
   routing and is always one of the labels. Multiple labels in the CSV are separated by `|`.
