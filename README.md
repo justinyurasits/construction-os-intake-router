@@ -25,7 +25,7 @@ No checks yet. Planned: a test that `prompts/spec_prompt.md` matches the design 
 The messages are synthetic: generated, then reviewed and labeled by hand (`origin = generated-and-reviewed`). Scores on this set measure the spec and prompt on invented messages, not on real traffic.
 
 - Multiple labels are separated by `|`, for example `vendor_invoice|owner_change`. `lead` is always one of them.
-- `split` is `dev` (210 rows) or `test` (140 rows). Tune against dev only. The test half stays sealed and is run once at the end.
+- `split` is `dev` (210 rows) or `test` (140 rows). Tune against dev only. The test half stays sealed and is run once at the end. Scripts load dev rows by default; test rows need an explicit `--final` flag. All 350 rows are in this one file, so sealing is a rule the code enforces, not a separate file.
 - Record flags (`has_matching_po`, `has_exhibit_b`, `authorized_change_exists`, `within_allowance`, `amount_usd`) stand in for a records lookup and are typed by hand.
 - `expected_hold` is whether decision code should hold the item for a person.
 - `spec_version` ties each row to the spec revision it was labeled against.
